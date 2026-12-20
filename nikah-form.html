@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nikah Application Form</title>
+<meta name="claude:search" content="Fillable Nikah (marriage) application form for the Government Khazi, Telangana. Type groom, bride, guardian, mahr and venue details directly onto the form, add photos, and export it to PDF to print. Data stays in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9e9ee;--bar:#fff;--tx:#1a1a1a;--bd:#c9c9d2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1f;--bar:#26262b;--tx:#eee;--bd:#444;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1b1f;--bar:#26262b;--tx:#eee;--bd:#444;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+.bar{background:var(--bar);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.bar b{font-size:15px}.bar span{opacity:.75;font-size:12.5px;flex:1 1 320px}
+.bar button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:var(--tx);cursor:pointer}
+.wrap{overflow-x:auto;padding:12px}
+.paper{background:#fff;color:#000;width:794px;margin:0 auto;padding:26px 32px;box-sizing:border-box;font:10px Arial,Helvetica,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.paper table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:-1px}
+.paper td{border:1px solid #000;padding:2px 4px;vertical-align:middle;word-wrap:break-word}
+.l{font-size:9px}.ctr{text-align:center}.v{height:22px}
+textarea{display:block;width:100%;border:0;background:transparent;color:#000;font:bold 10px Arial,Helvetica,sans-serif;resize:none;overflow:hidden;padding:1px 0;margin:0;outline:0;min-height:13px;box-sizing:border-box}
+textarea:focus{background:#fff6b8}
+.fl{display:flex;gap:4px;align-items:flex-start}.fl span{font-weight:normal;font-size:9px;white-space:nowrap;padding-top:2px}
+.t{text-align:center;font-weight:bold;font-size:13px;line-height:1.5}
+.hd{display:flex;align-items:flex-end;gap:6px;margin:3px 0;font-size:10.5px}
+.hd .ln{flex:1;border-bottom:1px solid #000;max-width:300px}.hd .dt{margin-left:auto;display:flex;gap:4px;width:150px}
+.ph{width:16%;text-align:center;cursor:pointer;height:110px;font-size:9px;padding:3px}
+.ph img{max-width:100%;max-height:102px;display:block;margin:0 auto}
+.cs{font-size:10.5px;line-height:1.35;position:relative;vertical-align:top!important;padding:5px 6px 22px!important}
+.sg{position:absolute;left:6px;right:6px;bottom:4px;display:flex;justify-content:space-between;font-size:9px}
+.nt{font-size:7.5px;margin-top:5px;line-height:1.3}.nt .fl span{font-size:7.5px}
+@media print{
+ @page{size:A4;margin:6mm}
+ body{background:#fff}.bar{display:none}.wrap{padding:0;overflow:visible}
+ .paper{box-shadow:none;margin:0;zoom:.9;padding:0}
+ textarea:focus{background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <b>Nikah Application Form</b>
+ <span>Click any field on the form and type. Everything saves automatically in this browser. To print or save a PDF, use <b>Export → PDF</b> on this page. Click a photo box to add a photo.</span>
+ <button id="clr">Clear all</button>
+</div>
+<div class="wrap"><div class="paper" id="paper"></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={get:k=>{try{return localStorage.getItem("nk:"+k)}catch(e){return null}},
+ set:(k,v)=>{try{localStorage.setItem("nk:"+k,v)}catch(e){}},
+ del:k=>{try{localStorage.removeItem("nk:"+k)}catch(e){}}};
+const t=k=>`<textarea rows="1" data-k="${k}" spellcheck="false"></textarea>`;
+const cg=a=>"<colgroup>"+a.map(w=>`<col style="width:${w}%">`).join("")+"</colgroup>";
+const lab=(a,c="l")=>"<tr>"+a.map(x=>`<td class="${c}">${x}</td>`).join("")+"</tr>";
+const val=a=>"<tr>"+a.map(k=>`<td class="v">${k?t(k):""}</td>`).join("")+"</tr>";
+const E="Religion Certificate, Notarized Affidavit, Previous caste certificate &amp; 3 Pass Photos";
+const P=[["name","Name"],["father","Father name"],["mother","Mother name"],["dob","Date of Birth (DD/MM/YYYY)"],
+["id","Aadhar (or) passport no."],["occupation","Occupation"],["nationality","Nationality"],["religion","Religion by birth &amp; Sect"],
+["embraced","If embraced Islam, Name?"],["ENC"],["address","*Address with pin code, phone no. &amp; email"],
+["prohibited","*Prohibited Relationship detail?"],["FIRST"],
+["prev","*Any previous Nikah?",["2nd, 3rd or 4th :","2nd or 3rd:"]],
+["criminal","Is any criminal case\\trial\\conviction"],
+["prevEncl","*Enclosures of previous nikah",["Divorce/Death/Revival/Annulled or Existing?","Divorce, Revival, Annulled or widow?"]]];
+const people=P.map(r=>r[0]=="ENC"?`<tr><td class="l">Enclosures required of the person who embraced religion</td><td class="l">${E}</td><td class="l">${E}</td></tr>`
+:r[0]=="FIRST"?`<tr><td class="l">Enclosures for first nikah</td><td colspan="2" class="l">Recent Photo, Aadhar No., Class X Memo or School Certificate or Caste or DOB or passport.</td></tr>`
+:`<tr><td class="l">${r[1]}</td>`+["g","b"].map((s,i)=>`<td>${r[2]?`<div class="fl"><span>${r[2][i]}</span>${t(s+"."+r[0])}</div>`:t(s+"."+r[0])}</td>`).join("")+"</tr>").join("");
+const G=cg([20.6,19.9,23,17.4,19.1]);
+$("#paper").innerHTML=`
+<div class="t">GOVERNMENT OF TELANGANA<br>NIKAH (MARRIAGE) APPLICATION FORM</div>
+<div class="hd">To</div>
+<div class="hd">The Government Khazi <div class="ln">${t("khazi")}</div><div class="dt"><span>Date:</span>${t("date")}</div></div>
+<div class="hd">Assalamualaikum Sir,</div>
+<div class="hd" style="justify-content:center">We submit the following info (details) for performing marriage ceremony, i.e...</div>
+<table>${cg([28,36,36])}
+<tr><td colspan="3" class="l ctr">*Groom &amp; Bride’s details: (as per school, Birth certificate or Passport)</td></tr>
+<tr><td></td><td><b>GROOM</b></td><td><b>BRIDE</b></td></tr>
+${people}
+<tr><td class="l">*Mahr\\Dower (net\\deferred) Weight (gms) of Dinar Surq\\Sharai:</td><td colspan="2" style="height:34px">
+<div class="fl"><span>Value:</span>${t("mahr.value")}<span>Weight (gms):</span>${t("mahr.weight")}</div>
+<div class="fl"><span>In words:</span>${t("mahr.words")}</div></td></tr></table>
+<table>${cg([16,68,16])}<tr>
+<td class="ph" id="pg" data-p="g">Affix recent pass size colour photo of groom</td>
+<td class="cs">We <b id="nm">______________</b> give our consent and request your kind authority to perform our Nikah Ceremony, the details above mentioned are true &amp; correct to the best of our knowledge and belief, if anything is found to be false or untrue in furnishing &amp; completion of columns and if any manipulated\\morphed enclosures are attached, we will be totally responsible and liable for prosecution u\\s 236/237 of BNS.
+<div class="sg"><span>(Groom Sign)</span><span>(Bride Sign with Right Thumb Impression)</span></div></td>
+<td class="ph" id="pb" data-p="b">Affix recent pass size colour photo of bride</td></tr></table>
+<table>${G}
+<tr><td colspan="5" class="l ctr">*Details of Guardian’s of Groom &amp; Bride</td></tr>
+${lab(["*Groom Guardian name","*Father name","*Address &amp; Phone","*Relationship","*Signature"])}${val(["gg.name","gg.father","gg.addr","gg.rel",""])}
+${lab(["*Bride Guardian name","*Father name","*Address &amp; Phone","*Relationship","*Signature"])}${val(["bg.name","bg.father","bg.addr","bg.rel",""])}
+${lab(["*Lunar (Islamic) Date:","*Calendar date:","*Day of marriage","*Time of marriage:","*Time Delayed"])}${val(["m.lunar","m.cal","m.day","m.time","m.delayed"])}</table>
+<table>${cg([65,35])}<tr><td rowspan="2" style="vertical-align:top;height:38px"><div class="fl"><span><u><i>*Address of Venue:</i></u></span>${t("m.venue")}</div></td>
+<td class="l">*Jurisdiction of Revenue Mandal</td></tr><tr><td class="v">${t("m.mandal")}</td></tr></table>
+<table>${cg([17,22,28,33])}
+<tr><td class="l">*Booklets no:</td><td class="v">${t("o.booklet")}</td><td class="l">*Applicant name, no. &amp; sign:</td><td class="v">${t("o.applicant")}</td></tr>
+<tr><td class="l">*Qazzath no:</td><td class="v">${t("o.qazzath")}</td><td class="l">*Bride booklet issued to:</td><td class="v">${t("o.brideBooklet")}</td></tr>
+<tr><td class="l">*Serial no:</td><td class="v">${t("o.serial")}</td><td class="l">*Groom booklet issued to:</td><td class="v">${t("o.groomBooklet")}</td></tr></table>
+<table>${cg([31,24,19,26])}${lab(["*Qari’un nikah name:","*Phone no.","*sign","Sia’nama issued on:"])}
+<tr><td class="v">${t("o.qari")}</td><td class="v">${t("o.qariPhone")}</td><td class="v"></td><td class="l">Sia’nama returned on:</td></tr></table>
+<div class="nt"><b>NOTE:</b> Perform the Nikah ceremony within 90 minutes of scheduled time to avoid penalty. Fill all the details carefully as it will appear in Marriage Booklets. Applicants are totally responsible for their details in this application. In any case, neither Khazi nor anyone associated with Khazi’s office are responsible or liable in any way for this marriage. DJ sound systems &amp; Pre wedding shoots are strictly prohibited.
+<div class="fl"><span>Enclosures\\Remarks (if any)?</span>${t("remarks")}</div></div>`;
+
+const grow=a=>{a.style.height="auto";a.style.height=a.scrollHeight+"px"};
+const names=()=>{const n=[$('[data-k="g.name"]').value.trim(),$('[data-k="b.name"]').value.trim()].filter(Boolean).join(" & ");$("#nm").textContent=n||"______________"};
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()};
+const photo=(w,src)=>{const c=$("#p"+w);c.innerHTML=src?`<img src="${src}" alt="">`:(w=="g"?"Affix recent pass size colour photo of groom":"Affix recent pass size colour photo of bride")};
+$$("[data-k]").forEach(a=>{const v=S.get(a.dataset.k);if(v!==null)a.value=v;
+ a.addEventListener("input",()=>{S.set(a.dataset.k,a.value);grow(a);names()})});
+if(!$('[data-k="date"]').value)$('[data-k="date"]').value=today();
+["g","b"].forEach(w=>{photo(w,S.get("photo."+w));
+ $("#p"+w).addEventListener("click",()=>{const f=document.createElement("input");f.type="file";f.accept="image/*";
+  f.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+   const s=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.85);S.set("photo."+w,u);photo(w,u)};im.src=r.result};
+   if(f.files[0])r.readAsDataURL(f.files[0])};f.click()})});
+names();$$("textarea").forEach(grow);addEventListener("load",()=>$$("textarea").forEach(grow));
+let armed=0;const cb=$("#clr");
+cb.onclick=()=>{if(!armed){armed=1;cb.textContent="Click again to confirm";setTimeout(()=>{armed=0;cb.textContent="Clear all"},4000);return}
+ $$("[data-k]").forEach(a=>{a.value="";S.del(a.dataset.k)});["g","b"].forEach(w=>{S.del("photo."+w);photo(w,null)});
+ $('[data-k="date"]').value=today();names();$$("textarea").forEach(grow);armed=0;cb.textContent="Clear all"};
+</script>
+</body>
+</html>
