@@ -41,7 +41,8 @@ textarea:focus{background:#fff6b8}
 <body>
 <div class="bar">
  <b>Nikah Application Form</b>
- <span>Click any field on the form and type. Everything saves automatically in this browser. To print or save a PDF, use <b>Export → PDF</b> on this page. Click a photo box to add a photo.</span>
+ <span>Click any field on the form and type. Everything saves automatically in this browser. Click a photo box to add a photo. When finished, press <b>Print / Save as PDF</b>; in the print window choose your printer, or choose “Save as PDF” as the destination.</span>
+ <button id="prt">Print / Save as PDF</button>
  <button id="clr">Clear all</button>
 </div>
 <div class="wrap"><div class="paper" id="paper"></div></div>
@@ -114,6 +115,7 @@ if(!$('[data-k="date"]').value)$('[data-k="date"]').value=today();
    c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.85);S.set("photo."+w,u);photo(w,u)};im.src=r.result};
    if(f.files[0])r.readAsDataURL(f.files[0])};f.click()})});
 names();$$("textarea").forEach(grow);addEventListener("load",()=>$$("textarea").forEach(grow));
+$("#prt").onclick=()=>window.print();
 let armed=0;const cb=$("#clr");
 cb.onclick=()=>{if(!armed){armed=1;cb.textContent="Click again to confirm";setTimeout(()=>{armed=0;cb.textContent="Clear all"},4000);return}
  $$("[data-k]").forEach(a=>{a.value="";S.del(a.dataset.k)});["g","b"].forEach(w=>{S.del("photo."+w);photo(w,null)});
