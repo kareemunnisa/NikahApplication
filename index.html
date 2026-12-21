@@ -9,18 +9,20 @@
 :root{--bg:#e9e9ee;--bar:#fff;--tx:#1a1a1a;--bd:#c9c9d2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1f;--bar:#26262b;--tx:#eee;--bd:#444;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1b1b1f;--bar:#26262b;--tx:#eee;--bd:#444;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
 .bar{background:var(--bar);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 .bar b{font-size:15px}.bar span{opacity:.75;font-size:12.5px;flex:1 1 320px}
 .bar button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:var(--tx);cursor:pointer}
 .wrap{overflow-x:auto;padding:12px}
-.paper{background:#fff;color:#000;width:794px;margin:0 auto;padding:26px 32px;box-sizing:border-box;font:10px Arial,Helvetica,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.paper{text-rendering:geometricPrecision;background:#fff;color:#000;width:794px;margin:0 auto;padding:26px 32px;box-sizing:border-box;font:10px Arial,Helvetica,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.paper,.paper *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.paper tr{break-inside:avoid}
 .paper table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:-1px}
-.paper td{border:1px solid #000;padding:2px 4px;vertical-align:middle;word-wrap:break-word}
+.paper td{border:1px solid #000;padding:2px 6px;vertical-align:middle;word-wrap:break-word}
 .addr textarea{min-height:52px}
-.l{font-size:9px}.ctr{text-align:center}.v{height:22px}
-textarea{display:block;width:100%;border:0;background:transparent;color:#000;font:bold 10px Arial,Helvetica,sans-serif;resize:none;overflow:hidden;padding:1px 0;margin:0;outline:0;min-height:13px;box-sizing:border-box}
+.l{font-size:9px}.l.hdr{font-size:11px;font-weight:normal;padding:4px}.ctr{text-align:center}.v{height:22px}
+textarea{display:block;width:100%;border:0;background:transparent;color:#000;font:bold 10px Arial,Helvetica,sans-serif;resize:none;overflow:hidden;padding:2px 0;letter-spacing:.3px;margin:0;outline:0;min-height:13px;box-sizing:border-box}
 textarea:hover{background:#fffbe0}
 textarea:focus{background:#fff6b8}
 @media screen{textarea{background:#f3f7ff}textarea:hover{background:#fffbe0}textarea:focus{background:#fff6b8}}
@@ -28,16 +30,17 @@ textarea:focus{background:#fff6b8}
 .t{text-align:center;font-weight:bold;font-size:13px;line-height:1.5}
 .hd{display:flex;align-items:flex-end;gap:6px;margin:3px 0;font-size:10.5px}
 .hd .ln{flex:1;border-bottom:1px solid #000;max-width:300px;min-width:200px;min-height:16px}.hd .dt{margin-left:auto;display:flex;gap:4px;width:150px}
-.ph{width:16%;text-align:center;height:110px;font-size:9px;padding:3px}
+.ph{width:16%;text-align:center;cursor:pointer;height:110px;font-size:9px;padding:3px}
 .ph img{max-width:100%;max-height:102px;display:block;margin:0 auto}
 .cs{font-size:10.5px;line-height:1.35;position:relative;vertical-align:top!important;padding:5px 6px 22px!important}
 .sg{position:absolute;left:6px;right:6px;bottom:4px;display:flex;justify-content:space-between;font-size:9px}
 #nm{text-decoration:underline;text-underline-offset:2px}
+.rm{display:block;font-size:8px;color:#b00;text-decoration:underline;margin-top:1px}
 .nt{font-size:7.5px;margin-top:5px;line-height:1.3}.nt .fl span{font-size:7.5px}
 @media print{
  @page{size:A4;margin:6mm}
- body{background:#fff}.bar{display:none}.wrap{padding:0;overflow:visible}
- .paper{box-shadow:none;margin:0;zoom:.88;padding:0}
+ body{background:#fff}.bar{display:none}.rm{display:none}.wrap{padding:0;overflow:visible}
+ .paper{box-shadow:none;margin:0;zoom:.84;padding:0}
  textarea:focus{background:transparent}
 }
 </style>
@@ -45,7 +48,7 @@ textarea:focus{background:#fff6b8}
 <body>
 <div class="bar">
  <b>Nikah Application Form</b>
- <span>Click any field on the form and type. Everything saves automatically in this browser. When finished, press <b>Print / Save as PDF</b>; in the print window choose your printer, or choose “Save as PDF” as the destination.</span>
+ <span>Click any field on the form and type. Everything saves automatically in this browser. Click a photo box to add a photo. When finished, press <b>Print / Save as PDF</b>; in the print window choose your printer, or choose “Save as PDF” as the destination.</span>
  <button id="prt">Print / Save as PDF</button>
  <button id="clr">Clear all</button>
 </div>
@@ -78,19 +81,15 @@ $("#paper").innerHTML=`
 <div class="hd">Assalamualaikum Sir,</div>
 <div class="hd" style="justify-content:center">We submit the following info (details) for performing marriage ceremony, i.e...</div>
 <table>${cg([28,36,36])}
-<tr><td colspan="3" class="l ctr">*Groom &amp; Bride’s details: (as per school, Birth certificate or Passport)</td></tr>
+<tr><td colspan="3" class="l ctr hdr">*Groom &amp; Bride’s details: (as per school, Birth certificate or Passport)</td></tr>
 <tr><td></td><td><b>GROOM</b></td><td><b>BRIDE</b></td></tr>
 ${people}
 <tr><td class="l">*Mahr\\Dower (net\\deferred) Weight (gms) of Dinar Surq\\Sharai:</td><td colspan="2" style="height:34px">
 <div class="fl"><span>Value:</span>${t("mahr.value")}</div>
 <div class="fl"><span>In words:</span>${t("mahr.words")}</div></td></tr></table>
-<table>${cg([16,68,16])}<tr>
-<td class="ph">Affix recent pass size colour photo of groom</td>
-<td class="cs">We <b id="nm">&nbsp;</b> give our consent and request your kind authority to perform our Nikah Ceremony, the details above mentioned are true &amp; correct to the best of our knowledge and belief, if anything is found to be false or untrue in furnishing &amp; completion of columns and if any manipulated\\morphed enclosures are attached, we will be totally responsible and liable for prosecution u\\s 236/237 of BNS.
-<div class="sg"><span>(Groom Sign)</span><span>(Bride Sign with Right Thumb Impression)</span></div></td>
-<td class="ph">Affix recent pass size colour photo of bride</td></tr></table>
+
 <table>${G}
-<tr><td colspan="5" class="l ctr">*Details of Guardian’s of Groom &amp; Bride</td></tr>
+<tr><td colspan="5" class="l ctr hdr">*Details of Guardian’s of Groom &amp; Bride</td></tr>
 ${lab(["*Groom Guardian name","*Father name","*Address &amp; Phone","*Relationship","*Signature"])}${val(["gg.name","gg.father","gg.addr","gg.rel",""])}
 ${lab(["*Bride Guardian name","*Father name","*Address &amp; Phone","*Relationship","*Signature"])}${val(["bg.name","bg.father","bg.addr","bg.rel",""])}
 ${lab(["*Lunar (Islamic) Date:","*Calendar date:","*Day of marriage","*Time of marriage:","*Time Delayed"])}${val(["m.lunar","m.cal","m.day","m.time","m.delayed"])}</table>
@@ -102,21 +101,32 @@ ${lab(["*Lunar (Islamic) Date:","*Calendar date:","*Day of marriage","*Time of m
 <tr><td class="l">*Serial no:</td><td class="v">${t("o.serial")}</td><td class="l">*Groom booklet issued to:</td><td class="v">${t("o.groom1")}</td><td class="v">${t("o.groom2")}</td><td class="v">${t("o.groom3")}</td></tr></table>
 <table>${cg([31,24,19,26])}<tr><td class="l">*Qari’un nikah name:</td><td class="l">*Phone no.</td><td class="l">*sign</td><td><div class="fl"><span>Sia’nama issued on:</span>${t("o.siaIssued")}</div></td></tr>
 <tr><td class="v">${t("o.qari")}</td><td class="v">${t("o.qariPhone")}</td><td class="v"></td><td><div class="fl"><span>Sia’nama returned on:</span>${t("o.siaReturned")}</div></td></tr></table>
+<table>${cg([16,68,16])}<tr><td class="ph" id="pg">Affix recent pass size colour photo of groom</td><td class="cs">We <b id="nm">&nbsp;</b> give our consent and request your kind authority to perform our Nikah Ceremony, the details above mentioned are true &amp; correct to the best of our knowledge and belief, if anything is found to be false or untrue in furnishing &amp; completion of columns and if any manipulated\\morphed enclosures are attached, we will be totally responsible and liable for prosecution u\\s 236/237 of BNS.
+<div class="sg"><span>(Groom Sign)</span><span>(Bride Sign with Right Thumb Impression)</span></div></td><td class="ph" id="pb">Affix recent pass size colour photo of bride</td></tr></table>
 <div class="nt"><b>NOTE:</b> Perform the Nikah ceremony within 90 minutes of scheduled time to avoid penalty. Fill all the details carefully as it will appear in Marriage Booklets. Applicants are totally responsible for their details in this application. In any case, neither Khazi nor anyone associated with Khazi’s office are responsible or liable in any way for this marriage. DJ sound systems &amp; Pre wedding shoots are strictly prohibited.
 <div class="fl"><span>Enclosures\\Remarks (if any)?</span>${t("remarks")}</div></div>`;
 
 const grow=a=>{a.style.height="auto";a.style.height=a.scrollHeight+"px"};
 const names=()=>{const n=[$('[data-k="g.name"]').value.trim(),$('[data-k="b.name"]').value.trim()].filter(Boolean).join(" & ");$("#nm").textContent=n?"\u00a0"+n+"\u00a0":"\u00a0".repeat(45)};
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()};
+const PH={g:"Affix recent pass size colour photo of groom",b:"Affix recent pass size colour photo of bride"};
+const photo=(w,src)=>{const c=$("#p"+w);c.innerHTML=src?`<img src="${src}" alt=""><span class="rm">Remove photo</span>`:PH[w];
+ const r=c.querySelector(".rm");if(r)r.onclick=e=>{e.stopPropagation();S.del("photo."+w);photo(w,null)}};
 $$("[data-k]").forEach(a=>{const v=S.get(a.dataset.k);if(v!==null)a.value=v;
  a.addEventListener("input",()=>{S.set(a.dataset.k,a.value);grow(a);names()})});
 if(!$('[data-k="date"]').value)$('[data-k="date"]').value=today();
+["g","b"].forEach(w=>{photo(w,S.get("photo."+w));
+ $("#p"+w).addEventListener("click",()=>{const f=document.createElement("input");f.type="file";f.accept="image/*";
+  f.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+   const s=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.85);S.set("photo."+w,u);photo(w,u)};im.src=r.result};
+   if(f.files[0])r.readAsDataURL(f.files[0])};f.click()})});
 names();$$("textarea").forEach(grow);addEventListener("load",()=>$$("textarea").forEach(grow));
 $("#prt").onclick=()=>window.print();
 let armed=0;const cb=$("#clr");
 cb.onclick=()=>{if(!armed){armed=1;cb.textContent="Click again to confirm";setTimeout(()=>{armed=0;cb.textContent="Clear all"},4000);return}
  $$("[data-k]").forEach(a=>{a.value="";S.del(a.dataset.k)});
- $('[data-k="date"]').value=today();names();$$("textarea").forEach(grow);armed=0;cb.textContent="Clear all"};
+ ["g","b"].forEach(w=>{S.del("photo."+w);photo(w,null)});$('[data-k="date"]').value=today();names();$$("textarea").forEach(grow);armed=0;cb.textContent="Clear all"};
 </script>
 </body>
 </html>
