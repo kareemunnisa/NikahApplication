@@ -18,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-sy
 .paper{background:#fff;color:#000;width:794px;margin:0 auto;padding:26px 32px;box-sizing:border-box;font:10px Arial,Helvetica,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .paper table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:-1px}
 .paper td{border:1px solid #000;padding:2px 4px;vertical-align:middle;word-wrap:break-word}
+.addr textarea{min-height:52px}
 .l{font-size:9px}.ctr{text-align:center}.v{height:22px}
 textarea{display:block;width:100%;border:0;background:transparent;color:#000;font:bold 10px Arial,Helvetica,sans-serif;resize:none;overflow:hidden;padding:1px 0;margin:0;outline:0;min-height:13px;box-sizing:border-box}
 textarea:hover{background:#fffbe0}
@@ -36,7 +37,7 @@ textarea:focus{background:#fff6b8}
 @media print{
  @page{size:A4;margin:6mm}
  body{background:#fff}.bar{display:none}.wrap{padding:0;overflow:visible}
- .paper{box-shadow:none;margin:0;zoom:.9;padding:0}
+ .paper{box-shadow:none;margin:0;zoom:.88;padding:0}
  textarea:focus{background:transparent}
 }
 </style>
@@ -68,7 +69,7 @@ const P=[["name","Name"],["father","Father name"],["mother","Mother name"],["dob
 ["prevEncl","*Enclosures of previous nikah",["Divorce/Death/Revival/Annulled or Existing?","Divorce, Revival, Annulled or widow?"]]];
 const people=P.map(r=>r[0]=="ENC"?`<tr><td class="l">Enclosures required of the person who embraced religion</td><td class="l">${E}</td><td class="l">${E}</td></tr>`
 :r[0]=="FIRST"?`<tr><td class="l">Enclosures for first nikah</td><td colspan="2" class="l">Recent Photo, Aadhar No., Class X Memo or School Certificate or Caste or DOB or passport.</td></tr>`
-:`<tr><td class="l">${r[1]}</td>`+["g","b"].map((s,i)=>`<td>${r[2]?`<div class="fl"><span>${r[2][i]}</span>${t(s+"."+r[0])}</div>`:t(s+"."+r[0])}</td>`).join("")+"</tr>").join("");
+:`<tr><td class="l">${r[1]}</td>`+["g","b"].map((s,i)=>`<td${r[0]=="address"?' class="addr"':''}>${r[2]?`<div class="fl"><span>${r[2][i]}</span>${t(s+"."+r[0])}</div>`:t(s+"."+r[0])}</td>`).join("")+"</tr>").join("");
 const G=cg([20.6,19.9,23,17.4,19.1]);
 $("#paper").innerHTML=`
 <div class="t">GOVERNMENT OF TELANGANA<br>NIKAH (MARRIAGE) APPLICATION FORM</div>
@@ -81,7 +82,7 @@ $("#paper").innerHTML=`
 <tr><td></td><td><b>GROOM</b></td><td><b>BRIDE</b></td></tr>
 ${people}
 <tr><td class="l">*Mahr\\Dower (net\\deferred) Weight (gms) of Dinar Surq\\Sharai:</td><td colspan="2" style="height:34px">
-<div class="fl"><span>Value:</span>${t("mahr.value")}<span>Weight (gms):</span>${t("mahr.weight")}</div>
+<div class="fl"><span>Value:</span>${t("mahr.value")}</div>
 <div class="fl"><span>In words:</span>${t("mahr.words")}</div></td></tr></table>
 <table>${cg([16,68,16])}<tr>
 <td class="ph">Affix recent pass size colour photo of groom</td>
@@ -95,10 +96,10 @@ ${lab(["*Bride Guardian name","*Father name","*Address &amp; Phone","*Relationsh
 ${lab(["*Lunar (Islamic) Date:","*Calendar date:","*Day of marriage","*Time of marriage:","*Time Delayed"])}${val(["m.lunar","m.cal","m.day","m.time","m.delayed"])}</table>
 <table>${cg([65,35])}<tr><td rowspan="2" style="vertical-align:top;height:38px"><div class="fl"><span><u><i>*Address of Venue:</i></u></span>${t("m.venue")}</div></td>
 <td class="l">*Jurisdiction of Revenue Mandal</td></tr><tr><td class="v">${t("m.mandal")}</td></tr></table>
-<table>${cg([17,22,28,33])}
-<tr><td class="l">*Booklets no:</td><td class="v">${t("o.booklet")}</td><td class="l">*Applicant name, no. &amp; sign:</td><td class="v">${t("o.applicant")}</td></tr>
-<tr><td class="l">*Qazzath no:</td><td class="v">${t("o.qazzath")}</td><td class="l">*Bride booklet issued to:</td><td class="v">${t("o.brideBooklet")}</td></tr>
-<tr><td class="l">*Serial no:</td><td class="v">${t("o.serial")}</td><td class="l">*Groom booklet issued to:</td><td class="v">${t("o.groomBooklet")}</td></tr></table>
+<table>${cg([16,14,24,15,15,16])}
+<tr><td class="l">*Booklets no:</td><td class="v">${t("o.booklet")}</td><td class="l">*Applicant name, no. &amp; sign:</td><td class="v">${t("o.app1")}</td><td class="v">${t("o.app2")}</td><td class="v">${t("o.app3")}</td></tr>
+<tr><td class="l">*Qazzath no:</td><td class="v">${t("o.qazzath")}</td><td class="l">*Bride booklet issued to:</td><td class="v">${t("o.bride1")}</td><td class="v">${t("o.bride2")}</td><td class="v">${t("o.bride3")}</td></tr>
+<tr><td class="l">*Serial no:</td><td class="v">${t("o.serial")}</td><td class="l">*Groom booklet issued to:</td><td class="v">${t("o.groom1")}</td><td class="v">${t("o.groom2")}</td><td class="v">${t("o.groom3")}</td></tr></table>
 <table>${cg([31,24,19,26])}<tr><td class="l">*Qari’un nikah name:</td><td class="l">*Phone no.</td><td class="l">*sign</td><td><div class="fl"><span>Sia’nama issued on:</span>${t("o.siaIssued")}</div></td></tr>
 <tr><td class="v">${t("o.qari")}</td><td class="v">${t("o.qariPhone")}</td><td class="v"></td><td><div class="fl"><span>Sia’nama returned on:</span>${t("o.siaReturned")}</div></td></tr></table>
 <div class="nt"><b>NOTE:</b> Perform the Nikah ceremony within 90 minutes of scheduled time to avoid penalty. Fill all the details carefully as it will appear in Marriage Booklets. Applicants are totally responsible for their details in this application. In any case, neither Khazi nor anyone associated with Khazi’s office are responsible or liable in any way for this marriage. DJ sound systems &amp; Pre wedding shoots are strictly prohibited.
