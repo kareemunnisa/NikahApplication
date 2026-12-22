@@ -15,14 +15,14 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-sy
 .bar b{font-size:15px}.bar span{opacity:.75;font-size:12.5px;flex:1 1 320px}
 .bar button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:var(--tx);cursor:pointer}
 .wrap{overflow-x:auto;padding:12px}
-.paper{text-rendering:geometricPrecision;background:#fff;color:#000;width:858px;margin:0 auto;padding:26px 32px;box-sizing:border-box;font:10px Arial,Helvetica,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.paper{text-rendering:optimizeLegibility;font-kerning:none;font-variant-ligatures:none;letter-spacing:.15px;background:#fff;color:#000;width:858px;margin:0 auto;padding:26px 32px;box-sizing:border-box;font:10px Arial,Helvetica,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .paper,.paper *{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .paper tr{break-inside:avoid}
 .paper table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:-1px}
 .paper td{border:1px solid #000;padding:2px 6px;vertical-align:middle;word-wrap:break-word}
 .addr textarea{min-height:52px}
 .l{font-size:9px}.l.hdr{font-size:11px;font-weight:normal;padding:4px}.ctr{text-align:center}.v{height:22px}
-textarea{display:block;width:100%;border:0;background:transparent;color:#000;font:bold 10px Arial,Helvetica,sans-serif;resize:none;overflow:hidden;padding:2px 0;letter-spacing:.3px;margin:0;outline:0;min-height:13px;box-sizing:border-box}
+textarea{display:block;width:100%;border:0;background:transparent;color:#000;font:bold 10px Arial,Helvetica,sans-serif;resize:none;overflow:hidden;padding:2px 0;letter-spacing:.6px;font-kerning:none;text-rendering:optimizeLegibility;margin:0;outline:0;min-height:13px;box-sizing:border-box}
 textarea:hover{background:#fffbe0}
 textarea:focus{background:#fff6b8}
 @media screen{textarea{background:#f3f7ff}textarea:hover{background:#fffbe0}textarea:focus{background:#fff6b8}}
@@ -109,7 +109,7 @@ ${lab(["*Lunar (Islamic) Date:","*Calendar date:","*Day of marriage","*Time of m
 
 const grow=a=>{a.style.height="auto";a.style.height=a.scrollHeight+"px"};
 function fitPage(){const sh=$("#sheet"),p=$("#paper");p.style.setProperty("--rx","0px");
- const h=sh.offsetHeight,s=Math.min(748/794,1077/h)*.985,cap=1077/s,rows=sh.querySelectorAll("tr").length;
+ const h=sh.offsetHeight,s=Math.min(.9,1077/h*.985),cap=1077/s,rows=sh.querySelectorAll("tr").length;
  const rx=Math.max(0,Math.min(6,Math.floor((cap-h)*.8/(2*rows)*2)/2));
  p.style.setProperty("--ps",s.toFixed(3));p.style.setProperty("--rx",rx+"px")}
 let pg=0;const pageSoon=()=>{cancelAnimationFrame(pg);pg=requestAnimationFrame(fitPage)};
